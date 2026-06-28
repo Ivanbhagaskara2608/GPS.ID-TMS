@@ -1,0 +1,173 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  background-color: var(--color-white);
+  border-right: 1px solid var(--color-input-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 16px;
+  transition: width var(--transition-normal);
+  z-index: 100;
+  overflow-x: hidden;
+}
+
+.collapsed {
+  width: 90px;
+}
+
+.expanded {
+  width: 260px;
+}
+
+.topSection {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  height: 48px;
+}
+
+.logoText {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-primary);
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity var(--transition-fast);
+}
+
+.logoHidden {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+.toggleBtn {
+  background: none;
+  border: none;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.toggleBtn:hover {
+  background-color: var(--color-input-bg);
+}
+
+.toggleIcon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menuItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-main);
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  font-weight: 600;
+  font-size: 15px;
+  text-align: left;
+}
+
+.menuItem:hover {
+  background-color: var(--color-input-bg);
+}
+
+/* Expanded open active state styling */
+.expanded .menuItemActive {
+  background-color: var(--color-primary) !important;
+  color: var(--color-white) !important;
+}
+
+.expanded .menuItemActive .menuIcon {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Collapsed closed active state styling (no background box, blue icon) */
+.collapsed .menuItemActive {
+  background: none !important;
+  color: var(--color-primary) !important;
+}
+
+.collapsed .menuItemActive .menuIcon {
+  /* Dynamic blue color filter for dark SVG paths */
+  filter: brightness(0) saturate(100%) invert(61%) sepia(91%) saturate(2222%) hue-rotate(185deg) brightness(101%) contrast(93%) !important;
+}
+
+/* Left-edge blue indicator bar on active item */
+.menuItemActive::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--color-primary);
+  border-radius: 0 4px 4px 0;
+}
+
+.menuIcon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: filter var(--transition-fast);
+}
+
+.menuText {
+  white-space: nowrap;
+  transition: opacity var(--transition-fast);
+}
+
+.menuTextHidden {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+.bottomSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    /* On mobile, hidden completely if closed, or full slide-out drawer */
+    transform: translateX(-100%);
+    box-shadow: var(--color-card-shadow);
+  }
+
+  .mobileVisible {
+    transform: translateX(0);
+    width: 260px;
+  }
+}

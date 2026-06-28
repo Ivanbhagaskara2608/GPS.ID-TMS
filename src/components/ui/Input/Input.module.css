@@ -1,0 +1,67 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.labelWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.label {
+  cursor: pointer;
+}
+
+.inputContainer {
+  position: relative;
+  width: 100%;
+}
+
+.inputField {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-input-border);
+  background-color: var(--color-input-bg);
+  /* The user requested 80% opacity for email and password text */
+  color: rgba(32, 34, 36, 0.8);
+  font-weight: 500;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.inputField::placeholder {
+  /* Placeholder text with opacity */
+  color: rgba(32, 34, 36, 0.4);
+  font-weight: 400;
+}
+
+.inputField:focus {
+  border-color: var(--color-input-focus-border);
+  box-shadow: 0 0 0 3px rgba(67, 166, 238, 0.15);
+  background-color: var(--color-white);
+}
+
+.inputFieldError {
+  border-color: #ff3b30;
+}
+
+.inputFieldError:focus {
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.15);
+}
+
+.errorText {
+  font-size: 13px;
+  color: #ff3b30;
+  margin-top: 4px;
+  font-weight: 500;
+}

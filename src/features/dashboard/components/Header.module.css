@@ -1,0 +1,228 @@
+.header {
+  height: 70px;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-input-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.hamburgerBtn {
+  background: none;
+  border: none;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.hamburgerBtn:hover {
+  background-color: var(--color-input-bg);
+}
+
+.hamburgerIcon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.searchContainer {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 10px 16px 10px 44px;
+  font-size: 14px;
+  border-radius: 20px;
+  border: 1px solid var(--color-input-border);
+  background-color: var(--color-input-bg);
+  outline: none;
+  font-weight: 500;
+  color: var(--color-text-main);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.searchInput:focus {
+  border-color: var(--color-primary);
+  background-color: var(--color-white);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.notificationBtn {
+  background: none;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notificationIcon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #F93C65;
+  color: var(--color-white);
+  font-size: 10px;
+  font-weight: 800;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(249, 60, 101, 0.61);
+}
+
+.languageSelector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-text-main);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.languageSelector:hover {
+  background-color: var(--color-input-bg);
+}
+
+.flagImg {
+  width: 28px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.chevronSvg {
+  width: 6px;
+  height: 4px;
+  color: var(--color-text-main);
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+
+.circleDropdown {
+  border: 1px solid var(--color-input-border);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  background-color: transparent;
+  flex-shrink: 0;
+}
+
+.circleDropdown:hover {
+  background-color: var(--color-input-bg);
+  border-color: #cbd5e1;
+}
+
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.userProfile:hover {
+  background-color: var(--color-input-bg);
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-input-border);
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.userName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-main);
+  line-height: 1.2;
+}
+
+.userRole {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  .rightSection {
+    gap: 16px;
+  }
+
+  .languageSelector {
+    display: none;
+    /* Hide language selector on mobile to save space */
+  }
+
+  .userInfo {
+    display: none;
+    /* Hide credentials text on mobile */
+  }
+}

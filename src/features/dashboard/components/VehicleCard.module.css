@@ -1,0 +1,232 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  transition: transform var(--transition-fast);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.tabRow {
+  display: flex;
+  width: 100%;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-white);
+  border-top-left-radius: var(--radius-sm); /* 8px rounded corners */
+  border-top-right-radius: var(--radius-sm);
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #718096; /* Grey color for "Status :" label */
+}
+
+/* Dispatch text inside the tab (bold, dark, no border box) */
+.statusText {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-text-main); /* #202224 */
+}
+
+.statusIcon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.cardContent {
+  background-color: var(--color-white);
+  border-bottom-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+  border-top-right-radius: var(--radius-sm); /* Rounded top-right corner since tab is on left */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow var(--transition-fast);
+  width: 100%;
+}
+
+.card:hover .cardContent {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* 
+  Divider line below status header stretching 100% width 
+  with absolutely NO margin/padding (edge-to-edge).
+*/
+.divider {
+  height: 1px;
+  background-color: #F1F4F9;
+  width: 100%;
+}
+
+/* Padded inner container for the main card body elements */
+.cardInnerBody {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+}
+
+.leftBody {
+  display: flex;
+  align-items: center;
+}
+
+.rightBody {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1.8;
+  text-align: left;
+}
+
+/* Speedometer container styling */
+.speedometer {
+  position: relative;
+  width: 110px;
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 4px;
+}
+
+.speedBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.speedValue {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-text-main);
+  line-height: 1;
+  z-index: 2;
+}
+
+.odoValue {
+  font-size: 10px;
+  font-weight: 700;
+  color: #a0aec0;
+  margin-top: 2px;
+  z-index: 2;
+}
+
+.vehicleImg {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.shipmentInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.shipmentLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a0aec0;
+  margin-bottom: 2px;
+}
+
+.vehicleName {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--color-text-main);
+  letter-spacing: -0.2px;
+}
+
+/* ACC/Signal/Battery row */
+.statusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+}
+
+.statusItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.accText {
+  color: var(--color-text-main);
+}
+
+.paramIcon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* Nested footer banner container */
+.footerBanner {
+  background-color: #F5F6FA; /* Light gray banner background */
+  padding: 8px 16px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-main); /* #202224 */
+  width: 100%;
+}
+
+.bannerItem {
+  white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+  .body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .leftBody {
+    width: 100%;
+  }
+
+  .rightBody {
+    width: 100%;
+  }
+
+  .footerBanner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 16px;
+  }
+
+  .bannerItem {
+    text-align: left;
+    width: 100%;
+  }
+}
